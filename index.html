@@ -113,6 +113,63 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6} .wrap{max-wi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .motion-off *,.motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important}
 
+
+/* v2.4 — immersive atmosphere and two-way scroll choreography */
+:root{--paper:#e9e1f7;--ink:#221835;--muted:#625573;--purple:#6535cf;--line:#d7c9eb;--ambient-a:#ac83f6;--ambient-b:#ed9bd6;--ambient-c:#a6c9ff;--ambient-base:#e9def7;--scroll-shift:0px;--scroll-turn:0deg}
+body{position:relative;isolation:isolate;overflow-x:clip;background:var(--ambient-base);transition:background-color .6s ease}
+body[data-qh-page="pengenalan"]{--ambient-a:#b38bf9;--ambient-b:#f0a1d6;--ambient-c:#9ab6fd;--ambient-base:#e9dcf8}
+body[data-qh-page="antara-muka"]{--ambient-a:#95a8f8;--ambient-b:#ad89ef;--ambient-c:#9adacb;--ambient-base:#dfe4f9}
+body[data-qh-page="catalog"]{--ambient-a:#88a9fa;--ambient-b:#bb8ef7;--ambient-c:#7bd7d0;--ambient-base:#dce7f9}
+body[data-qh-page="help"]{--ambient-a:#ac93ed;--ambient-b:#a2d9c7;--ambient-c:#b9c8fd;--ambient-base:#e2e8f5}
+body[data-qh-page="rujukan"]{--ambient-a:#c9a0ef;--ambient-b:#f1b3d3;--ambient-c:#a8b9ee;--ambient-base:#eee0f6}
+body[data-qh-page="feature"]{--ambient-a:#b79af2;--ambient-b:#dba5f3;--ambient-c:#a1bef4;--ambient-base:#e5ddf5}
+.qh-scroll-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,var(--ambient-base),#eee8f8 53%,var(--ambient-base));transition:background .6s}
+.qh-ambient-grid{position:absolute;inset:-70px;background-image:linear-gradient(#6542a317 1px,transparent 1px),linear-gradient(90deg,#6542a317 1px,transparent 1px);background-size:54px 54px;transform:translate3d(0,var(--scroll-shift),0);mask-image:radial-gradient(ellipse at center,#0008,#000 80%);opacity:.78}
+.qh-ambient-orb{position:absolute;width:clamp(320px,55vw,900px);aspect-ratio:1;border-radius:50%;filter:blur(38px);opacity:.75;will-change:transform}
+.qh-ambient-orb.a{left:-19%;top:-28%;background:radial-gradient(circle,var(--ambient-a) 0%,transparent 68%);animation:qha-drift-a 14s ease-in-out infinite alternate}
+.qh-ambient-orb.b{right:-22%;top:18%;background:radial-gradient(circle,var(--ambient-b) 0%,transparent 69%);animation:qha-drift-b 17s ease-in-out infinite alternate}
+.qh-ambient-orb.c{left:17%;bottom:-47%;background:radial-gradient(circle,var(--ambient-c) 0%,transparent 69%);animation:qha-drift-c 19s ease-in-out infinite alternate}
+.qh-ambient-wire{position:absolute;width:clamp(240px,31vw,540px);aspect-ratio:1;right:-9%;top:18%;opacity:.27;transform:translate3d(0,calc(var(--scroll-shift) * -1),0) rotate(var(--scroll-turn));color:#8054ce}
+.qh-ambient-wire svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:.6;animation:qha-wire 26s linear infinite}
+.qh-ambient-wire.left{right:auto;left:-13%;top:auto;bottom:-9%;width:clamp(260px,36vw,610px);color:#7c58be;opacity:.19;transform:translate3d(0,var(--scroll-shift),0) rotate(var(--scroll-turn))}
+.qh-ambient-wire.left svg{animation-direction:reverse;animation-duration:35s}
+.qh-ambient-spark{position:absolute;color:#8055cc;width:23px;height:23px;opacity:.5;animation:qha-spark 5s ease-in-out infinite;transform-box:fill-box}
+.qh-ambient-spark.s1{left:5%;top:34%}.qh-ambient-spark.s2{right:5%;top:72%;width:38px;height:38px;animation-delay:-1.8s;color:#ab62c9}.qh-ambient-spark.s3{left:13%;bottom:9%;width:15px;height:15px;animation-delay:-3.2s}
+.qh-ambient-spark svg{width:100%;height:100%;stroke-width:1.3}
+@keyframes qha-drift-a{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(15vw,12vh,0) scale(1.14)}}@keyframes qha-drift-b{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12vw,14vh,0) scale(1.2)}}@keyframes qha-drift-c{from{transform:translate3d(-7vw,0,0)}to{transform:translate3d(14vw,-12vh,0)}}@keyframes qha-wire{to{transform:rotate(360deg)}}@keyframes qha-spark{0%,100%{transform:translateY(0) rotate(0deg) scale(.8);opacity:.3}50%{transform:translateY(-25px) rotate(90deg) scale(1.2);opacity:.65}}
+/* Dark, polished navigation above a richly tinted workspace */
+.top{background:linear-gradient(115deg,#191229f5,#30204cf5);border-bottom:1px solid #8261b7;box-shadow:0 8px 30px #24143c25;color:#fbf6ff}
+.top .brand b{color:#fff}.top .brand small{color:#c8b9e8}.top .brand-emblem{padding:4px;background:#fdfaff;border-radius:10px;box-shadow:0 2px 14px #d5c5f633}
+.topnav a{color:#ded3f0;position:relative;padding:10px 0;white-space:nowrap}.topnav a:hover{color:white}.topnav a[aria-current=page]{color:#f2dfff}
+.topnav a[aria-current=page]::after{content:'';height:3px;border-radius:6px;position:absolute;left:0;right:0;bottom:2px;background:linear-gradient(90deg,#b28aff,#f4b5e8);box-shadow:0 0 12px #d4a0ff88}
+.top .btn.secondary{background:#ffffff13;color:#f3e9ff;border:1px solid #b9a1ec55}.top .btn.secondary:hover{background:#ffffff26}
+.qh-scroll-meter{height:3px;position:fixed;top:var(--header);left:0;width:100%;z-index:35;pointer-events:none;background:#ad8af022}
+.qh-scroll-meter i{height:100%;width:100%;display:block;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#7949e5,#c26beb,#ffb8e9);box-shadow:0 0 12px #bd81f0a0}
+.wrap{position:relative;z-index:1}.foot{position:relative;background:linear-gradient(120deg,#211731,#36234f);border-color:#9d80cb;color:#ded0f2}.foot b{color:#fff}.foot a{color:#f2dfff}
+.ac-tile,.ac-chart,.ac-step-box,.ac-try,.ac-quiz,.ac-legacy,.qh-gallery,.qh-inline-intro,.tile,.simple-panel,.ui-guide,.sidebar,.ac-task a,.ac-faq{background:linear-gradient(145deg,#fbf8ffed,#f0e9fbea);border-color:#d5c6eb;box-shadow:0 7px 25px #4d287c0c}
+.feature-panel{background:linear-gradient(155deg,#f7f1fbed,#e9e1f5e8);border-color:#d3c4e9;box-shadow:0 16px 45px #38206212}
+.ac-step-box,.ac-try,.ac-quiz{box-shadow:0 6px 18px #4d287c0b}
+.ac-tile:hover,.tile:hover{background:linear-gradient(135deg,#fcfaff,#eee3ff);border-color:#aa89e5;box-shadow:0 15px 32px #4b278b19}
+.ac-tile .ac-icon,.tile .ico{background:linear-gradient(140deg,#e4d5ff,#f2dcfa);border:1px solid #d5c2f4;box-shadow:0 3px 12px #9a68df18}
+.ac-find,.search{background:#f8f2ffed;border-color:#d5c5ea}.ac-tab{background:#f4edfc;border-color:#d7c8ed}.ac-tab.on{background:#dcd0ff;color:#4921a0;border-color:#bba4f1}
+.ac-banner,.presentation-strip{background:linear-gradient(115deg,#ddd0ff,#f3dff2)!important;border-color:#d0b9ed}
+.ac-heading{padding-top:5px}.ac-heading h2,.section-head h2{color:#302045}.ac-heading .ac-kicker,.section-head .eyebrow{color:#6535bd}
+.ac-step-list,.qh-figure,.qh-chart-real,.qh-check{border-color:#d7cae9}.qh-figure{background:#fbf8ff}.qh-inline .qh-figure img,.qh-chart-real,.ac-chart-graphic{background:#eae2f5}
+.ac-hero,.qintro,.ac-lesson-head{box-shadow:0 18px 45px #32204d29;border:1px solid #b69be844}
+.ac-lesson-head{background:radial-gradient(ellipse at 100% 0,#62458c,transparent 67%),linear-gradient(115deg,#211631,#3b2559)}
+.ac-check{background:transparent}
+.qh-enter-down{animation:qha-in-down .72s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--qh-stagger,0ms)}
+.qh-enter-up{animation:qha-in-up .72s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--qh-stagger,0ms)}
+.qh-enter-down.qh-side-in{animation-name:qha-in-right}.qh-enter-up.qh-side-in{animation-name:qha-in-left}
+@keyframes qha-in-down{0%{opacity:.18;translate:0 38px;scale:.965}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes qha-in-up{0%{opacity:.18;translate:0 -38px;scale:.965}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes qha-in-right{0%{opacity:.22;translate:26px 16px;scale:.97}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes qha-in-left{0%{opacity:.22;translate:-26px -16px;scale:.97}100%{opacity:1;translate:0 0;scale:1}}
+.qh-enter-down:focus-within,.qh-enter-up:focus-within{animation:none!important;opacity:1;translate:none;scale:1}
+@media(max-width:950px){.topnav.open{background:#281b40!important;border:1px solid #75569c;color:white;box-shadow:0 15px 36px #24133f44}.topnav.open a{color:#eadfff}.qh-ambient-orb{filter:blur(23px);opacity:.6}.qh-ambient-wire{opacity:.2}}
+@media(max-width:680px){.qh-ambient-grid{background-size:38px 38px}.qh-enter-down,.qh-enter-up{animation-duration:.58s}@keyframes qha-in-down{from{opacity:.28;translate:0 25px}to{opacity:1;translate:0 0}}@keyframes qha-in-up{from{opacity:.28;translate:0 -25px}to{opacity:1;translate:0 0}}.qh-ambient-spark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.qh-enter-down,.qh-enter-up{opacity:1!important;translate:none!important;scale:1!important}.qh-ambient-grid,.qh-ambient-wire{transform:none!important}}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
@@ -155,7 +212,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6} .wrap{max-wi
 <section class="page" id="rujukan" hidden><div class="intro-head"><div class="eyebrow">04 / Rujukan</div><h1>Rujukan dan penggunaan bertanggungjawab.</h1><p>Semak dokumentasi rasmi dan patuhi ketetapan organisasi sebelum menggunakan AI untuk tugasan sebenar.</p></div><div class="simple-panel"><h2>Rujukan utama</h2><p>Kometsoft (M) Sdn. Bhd., <i>Panduan Pengguna AWS Quick (Manual &amp; Tutorial Langkah demi Langkah)</i>, v1.0, 9 Disember 2026, 257 halaman. Kandungan diolah sebagai panduan ringkas. Nombor halaman merujuk halaman PDF sebenar; kandungan demo terdahulu ditandakan berasingan. PDF asal tidak diterbitkan semula. Tangkapan skrin manual Kometsoft dipadankan dengan langkah tutorial atau visual berkaitan; sumber dan halaman dipaparkan. Penggunaan awam memerlukan kebenaran penerbit dan semakan maklumat akaun.</p><div class="guide-list"><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services ↗</a><a href="https://docs.aws.amazon.com/quick/latest/userguide/what-is.html" target="_blank" rel="noopener noreferrer">Dokumentasi rasmi AWS Quick ↗</a><a href="https://www.akm.gov.my/index.php/logo-jata-negara" target="_blank" rel="noopener noreferrer">Sumber Jata Negara — Akademi Kenegaraan Malaysia ↗</a><a href="https://aws.amazon.com/quick/download/" target="_blank" rel="noopener noreferrer">Sumber ikon aplikasi AWS Quick ↗</a></div></div><div class="simple-panel"><h2>Keselamatan data</h2><p>Gunakan data simulasi atau maklumat awam yang dibenarkan untuk latihan. Jangan masukkan dokumen terperingkat, data peribadi atau maklumat dalaman tanpa kelulusan yang bersesuaian. Semak fakta dan hasil AI sebelum digunakan.</p></div></section>
 <section class="page" id="catalog" hidden></section><section class="page" id="help" hidden></section>
 
-</main><footer class="foot"><div><b>KDN × AWS Quick</b> · Panduan pembelajaran</div><div>Learning Hub v2.3 · Adaptasi pembelajaran · Bukan portal rasmi AWS atau KDN</div></footer><dialog class="lightbox" id="lightbox"><button class="btn secondary small" id="close-lightbox">Tutup ×</button><img id="zoom-img" alt="Paparan diperbesarkan"></dialog>
+</main><footer class="foot"><div><b>KDN × AWS Quick</b> · Panduan pembelajaran</div><div>Learning Hub v2.4 · Adaptasi pembelajaran · Bukan portal rasmi AWS atau KDN</div></footer><dialog class="lightbox" id="lightbox"><button class="btn secondary small" id="close-lightbox">Tutup ×</button><img id="zoom-img" alt="Paparan diperbesarkan"></dialog>
 <script>
 // Kandungan modular: isi steps, screenshot dan prompt selepas pengesahan setiap fungsi.
 const groups=[{title:'Navigasi utama',items:[['chat','Chat','chat','Interaksi dengan AI'],['search','Search','search','Carian kandungan'],['feed','Feed','feed','Aktiviti dan taklimat'],['library','Library','library','Akses hasil kerja'],['customize','Customize','settings','Penyesuaian AI']]},{title:'Fungsi lain',items:[['apps','Apps','app','Pembangunan aplikasi'],['spaces','Spaces','folder','Pengurusan pengetahuan'],['dashboards','Dashboards','chart','Visualisasi data'],['research','Research','search','Penyelidikan'],['data','Data','data','Pengurusan data'],['automations','Automations','flow','Automasi proses'],['extensions','Extensions','app','Integrasi aplikasi'],['analyses','Analyses','chart','Analisis data'],['my-folders','My folders','folder','Folder peribadi'],['shared-folders','Shared folders','folder','Folder perkongsian'],['scenarios','Scenarios','flow','Analisis situasi'],['stories','Stories','book','Penceritaan data']]},{title:'Penyesuaian dan tetapan',items:[['agents','Agents','spark','Ejen AI'],['skills','Skills','settings','Kemahiran ejen'],['connectors','Connectors','app','Sambungan perkhidmatan'],['knowledge','Knowledge','book','Sumber pengetahuan'],['plugins','Plugins','app','Integrasi tambahan'],['flows','Flows','flow','Aliran kerja'],['brand-assets','Brand assets','app','Aset identiti visual'],['mission-control','Mission control','app','Pemantauan tugasan'],['all-data-and-apps','All data and apps','data','Sumber dan aplikasi'],['edit-navigation','Edit navigation','menu','Susunan navigasi'],['incognito','Incognito','lock','Tetapan perbualan'],['response-modes','Fast · Balanced · Smart','spark','Mod jawapan'],['my-context','My context','book','Konteks pengguna'],['settings','Settings','settings','Tetapan akaun'],['account-region','Account region','settings','Rantau akaun']]}];
@@ -305,8 +362,7 @@ $('#qh-light-prev').onclick=()=>{if(activeIndex>0){activeIndex--;show()}};$('#qh
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qh-img]');if(!b)return;const id=b.dataset.qhImg;if(!imageFor(id))return;const scope=b.closest('.qh-inline')||b.closest('.ac-chart')||b.parentElement;activeList=[...new Set([...scope.querySelectorAll('[data-qh-img]')].map(x=>x.dataset.qhImg))];if(!activeList.includes(id))activeList=[id];activeIndex=activeList.indexOf(id);show()});
 document.addEventListener('change',e=>{if(e.target.matches('[data-qh-upload]'))fileInput(e)});
 document.addEventListener('keydown',e=>{if(!lb.open||nav.hidden)return;if(e.key==='ArrowRight'&&activeIndex<activeList.length-1){e.preventDefault();activeIndex++;show()}if(e.key==='ArrowLeft'&&activeIndex>0){e.preventDefault();activeIndex--;show()}});
-const motion=document.createElement('button');motion.type='button';motion.className='btn secondary small qh-motion';let paused=false;try{paused=localStorage.getItem('quick-motion-off')==='1'}catch{}function motionDraw(){document.body.classList.toggle('motion-off',paused);motion.setAttribute('aria-pressed',String(paused));motion.title=paused?'Hidupkan animasi':'Jeda animasi';motion.setAttribute('aria-label',motion.title);motion.textContent=paused?'▶ Animasi':'Ⅱ Animasi';}
-motion.onclick=()=>{paused=!paused;motionDraw();try{localStorage.setItem('quick-motion-off',paused?'1':'0')}catch{}};$('#present').before(motion);motionDraw();
+document.body.classList.remove('motion-off');
 if(location.hash==='#manual-gallery')location.replace('#utama');window.addEventListener('hashchange',onRoute);onRoute();
 })();
 
@@ -403,5 +459,71 @@ const id=h.split('/')[1],t=qhMotionThemes[id];if(t)put(document.querySelector('#
 }
 }
 window.addEventListener('hashchange',renderMotion);renderMotion();
+})();
+
+(function scrollRuntime(){
+const doc=document,root=doc.documentElement;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const backdrop=doc.createElement('div');backdrop.className='qh-scroll-atmosphere';backdrop.setAttribute('aria-hidden','true');
+const wire='<svg viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="92" stroke-dasharray="3 6"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="53" stroke-dasharray="2 5"/><path d="M100 8 192 100 100 192 8 100Z M35 35 165 35 165 165 35 165Z M100 8V192 M8 100H192"/><circle cx="100" cy="8" r="3" fill="currentColor"/><circle cx="192" cy="100" r="3" fill="currentColor"/><circle cx="35" cy="35" r="3" fill="currentColor"/><path d="M100 71Q106 94 129 100Q106 106 100 129Q94 106 71 100Q94 94 100 71Z" stroke-width="1.2"/></svg>';
+const sparkle='<svg viewBox="0 0 24 24" focusable="false"><path d="M12 1Q14 10 23 12Q14 14 12 23Q10 14 1 12Q10 10 12 1Z"/></svg>';
+backdrop.innerHTML='<div class="qh-ambient-orb a"></div><div class="qh-ambient-orb b"></div><div class="qh-ambient-orb c"></div><div class="qh-ambient-grid"></div><div class="qh-ambient-wire">'+wire+'</div><div class="qh-ambient-wire left">'+wire+'</div>'+[1,2,3].map(i=>'<span class="qh-ambient-spark s'+i+'">'+sparkle+'</span>').join('');
+doc.body.prepend(backdrop);
+const meter=doc.createElement('div');meter.className='qh-scroll-meter';meter.setAttribute('aria-hidden','true');meter.innerHTML='<i></i>';doc.body.append(meter);
+const bar=meter.firstElementChild;
+let lastY=window.scrollY||0,direction='down',scrollPending=false,scanPending=false,observer=null,mutations=null,observed=new Set(),inside=new WeakSet(),active=null;
+const selector=['.section-head','.ac-heading','.ac-tile','.ac-task a','.ac-banner','.qtimeline article','.qintro','.quse','.qcaps .tile','.ui-guide','.ui-guide-head','.ui-screen','.ui-info','.ui-detail','.ui-help','.simple-panel','.callout','.qnote','.qbottom','.ac-lesson-head','.ac-step-box','.ac-try','.ac-quiz','.ac-faq','.ac-chart','.ac-legacy','.qh-inline-intro','.qh-inline .qh-figure','.ac-lesson-actions','.ac-source','.ac-check','.feature-panel > .intro-head'].join(',');
+function updateScroll(){
+scrollPending=false;
+const y=Math.max(0,window.scrollY||0),diff=y-lastY;
+if(Math.abs(diff)>1)direction=diff>0?'down':'up';
+lastY=y;
+const max=Math.max(1,root.scrollHeight-window.innerHeight);
+bar.style.transform='scaleX('+Math.min(1,y/max)+')';
+if(!reduced.matches){root.style.setProperty('--scroll-shift',(-y*.12%70)+'px');root.style.setProperty('--scroll-turn',(y*.035%360)+'deg')}
+}
+function onScroll(){if(!scrollPending){scrollPending=true;requestAnimationFrame(updateScroll)}}
+function clear(el){el.classList.remove('qh-enter-down','qh-enter-up')}
+function reveal(entries){
+for(const entry of entries){const el=entry.target;if(!el.isConnected)continue;
+if(entry.isIntersecting){if(inside.has(el))continue;inside.add(el);if(reduced.matches)continue;clear(el);const group=el.parentElement;let index=0;if(group&&group.matches('.ac-grid,.ac-task,.ac-catalog,.qtimeline,.qcaps,.quses,.qh-grid'))index=Array.prototype.indexOf.call(group.children,el)%4;
+el.style.setProperty('--qh-stagger',Math.max(0,index)*55+'ms');
+el.classList.add('qh-enter-'+direction);
+}else{inside.delete(el);clear(el)}
+}
+}
+function scan(){
+scanPending=false;
+if(!active||!observer)return;
+for(const el of observed)if(!el.isConnected||!active.contains(el)){observer.unobserve(el);observed.delete(el)}
+for(const el of active.querySelectorAll(selector)){
+if(el.closest('[hidden],dialog,.sidebar,.top')||observed.has(el))continue;
+// Avoid moving an entire multi-screen UI panel together with each child.
+if(el.matches('.ui-guide')&&el.getBoundingClientRect().height>window.innerHeight*1.25)continue;
+if(el.matches('.ac-step-box')&&el.getBoundingClientRect().height>window.innerHeight*1.6)continue;
+if(el.matches('.ac-tile,.ac-task a,.ac-chart,.qtimeline article,.qcaps .tile,.quse'))el.classList.add('qh-side-in');
+observed.add(el);observer.observe(el)
+}
+}
+function scheduleScan(){if(!scanPending){scanPending=true;requestAnimationFrame(scan)}}
+function connect(){
+const h=location.hash.slice(1)||'utama',page=h.startsWith('feature/')?'feature':(['utama','pengenalan','antara-muka','catalog','help','rujukan'].includes(h)?h:'utama');
+doc.body.dataset.qhPage=page;
+observer?.disconnect();mutations?.disconnect();
+for(const el of observed)clear(el);
+observed=new Set();inside=new WeakSet();
+active=doc.getElementById(page==='feature'?'explore':page);
+lastY=window.scrollY||0;direction='down';
+if(active&&'IntersectionObserver' in window){
+observer=new IntersectionObserver(reveal,{root:null,rootMargin:'-3% 0px -5% 0px',threshold:0});
+scan();mutations=new MutationObserver(scheduleScan);mutations.observe(active,{childList:true,subtree:true})
+}
+updateScroll()
+}
+let routePending=false;
+function onRoute(){if(routePending)return;routePending=true;requestAnimationFrame(()=>{routePending=false;connect()})}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',()=>{onScroll();scheduleScan()},{passive:true});window.addEventListener('hashchange',onRoute);
+if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){for(const el of observed)clear(el);root.style.setProperty('--scroll-shift','0px');root.style.setProperty('--scroll-turn','0deg')}else onScroll()});
+connect();
 })();
 </script></body></html>
