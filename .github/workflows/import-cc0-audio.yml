@@ -1,0 +1,30 @@
+name: Import CC0 soundtrack
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-cc0-audio.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate original CC0 audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audio
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --user-agent 'Mozilla/5.0' --referer 'https://opengameart.org/content/synthwave-house-loop' 'https://opengameart.org/sites/default/files/synthwavehouse_0.ogg' -o audio/synthwavehouse.ogg
+          python -c "from pathlib import Path; p=Path('audio/synthwavehouse.ogg'); assert p.stat().st_size > 10000 and p.open('rb').read(4) == b'OggS', 'Invalid OGG file'"
+          printf '%s\n' 'Synthwave House Loop — Fupi' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/synthwave-house-loop' > audio/CREDITS.txt
+      - name: Commit validated soundtrack
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/synthwavehouse.ogg audio/CREDITS.txt
+          git diff --cached --quiet || git commit -m "Add verified CC0 Fupi soundtrack"
+          git push origin HEAD:main
