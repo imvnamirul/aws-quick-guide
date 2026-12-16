@@ -12,20 +12,19 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Download and validate original CC0 audio
+      - name: Import licensed audition tracks
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p audio
-          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --user-agent 'Mozilla/5.0' --referer 'https://opengameart.org/content/loop' 'https://opengameart.org/sites/default/files/cubedcanada%2Bloop_3.mp3' -o audio/symphony-loop.mp3
-          test "$(stat -c %s audio/symphony-loop.mp3)" -gt 100000
-          python -c "from pathlib import Path; p=Path('audio/symphony-loop.mp3'); b=p.read_bytes(); assert b[:3]==b'ID3' or (b[0]==255 and b[1]&224==224), 'Invalid MP3 header'"
-          printf '%s\n' 'Loop — symphony (https://soundcloud.com/symphony)' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/loop' '' 'Synthwave House Loop — Fupi' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/synthwave-house-loop' > audio/CREDITS.txt
-      - name: Commit validated soundtrack
-        shell: bash
+          curl -fsSL --retry 1 --max-time 70 'https://opengameart.org/sites/default/files/Of%20Far%20Different%20Nature%20-%20Liquid%20Flame%20%28CC0%29.mp3' -o audio/liquid-flame.mp3
+          curl -fsSL --retry 1 --max-time 70 'https://opengameart.org/sites/default/files/melancholic_void_0.mp3' -o audio/melancholic-void.mp3
+          python -c "from pathlib import Path; files=[Path('audio/liquid-flame.mp3'),Path('audio/melancholic-void.mp3')]; assert all(p.stat().st_size>100000 and (p.read_bytes()[:3]==b'ID3' or (p.read_bytes()[0]==255 and p.read_bytes()[1]&224==224)) for p in files), 'Invalid MP3'"
+          printf '\n%s\n' 'Liquid Flame — Of Far Different Nature' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/liquid-flame' '' 'Melancholic Void — Gena Sealov' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/melancholic-void' >> audio/CREDITS.txt
+      - name: Commit audition tracks
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/symphony-loop.mp3 audio/CREDITS.txt
-          git diff --cached --quiet || git commit -m "Add verified CC0 Loop by symphony"
+          git add audio/liquid-flame.mp3 audio/melancholic-void.mp3 audio/CREDITS.txt
+          git diff --cached --quiet || git commit -m "Add CC0 soundtrack audition tracks"
           git push origin HEAD:main
