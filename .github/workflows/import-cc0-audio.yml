@@ -17,14 +17,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p audio
-          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --user-agent 'Mozilla/5.0' --referer 'https://opengameart.org/content/synthwave-house-loop' 'https://opengameart.org/sites/default/files/synthwavehouse_0.ogg' -o audio/synthwavehouse.ogg
-          python -c "from pathlib import Path; p=Path('audio/synthwavehouse.ogg'); assert p.stat().st_size > 10000 and p.open('rb').read(4) == b'OggS', 'Invalid OGG file'"
-          printf '%s\n' 'Synthwave House Loop — Fupi' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/synthwave-house-loop' > audio/CREDITS.txt
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --user-agent 'Mozilla/5.0' --referer 'https://opengameart.org/content/loop' 'https://opengameart.org/sites/default/files/cubedcanada%2Bloop_3.mp3' -o audio/symphony-loop.mp3
+          test "$(stat -c %s audio/symphony-loop.mp3)" -gt 100000
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 audio/symphony-loop.mp3 | grep -x mp3
+          printf '%s\n' 'Loop — symphony (https://soundcloud.com/symphony)' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/loop' '' 'Synthwave House Loop — Fupi' 'License: CC0 1.0 Universal' 'Source: https://opengameart.org/content/synthwave-house-loop' > audio/CREDITS.txt
       - name: Commit validated soundtrack
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/synthwavehouse.ogg audio/CREDITS.txt
-          git diff --cached --quiet || git commit -m "Add verified CC0 Fupi soundtrack"
+          git add audio/symphony-loop.mp3 audio/CREDITS.txt
+          git diff --cached --quiet || git commit -m "Add verified CC0 Loop by symphony"
           git push origin HEAD:main
